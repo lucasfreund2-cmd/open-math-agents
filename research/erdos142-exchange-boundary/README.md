@@ -183,6 +183,54 @@ vertices. It also runs the greedy disjoint-packing construction at
 \(N=10,14,18,22,26,30\), checking the averaging inequality, disjointness,
 cover bound and matching at every step.
 
+## The first arithmetic overlap dichotomy
+
+Specialize to \(k=3\). For a challenger \(X\), let \(S_X\subseteq A\)
+be the incumbent points that form a progression with two points of \(X\).
+These are exactly the singleton edges of \(\mathcal H_X\). After deleting
+all pair edges already met by \(S_X\), let \(G_X\) be the graph on
+\(A\setminus S_X\) formed by the remaining two-incumbent, one-challenger
+progressions. Then
+\[
+ \tau(\mathcal H_X)=|S_X|+\tau(G_X)\ge |X|.
+\]
+It follows that every challenger satisfies at least one of
+\[
+ |S_X|\ge\frac{|X|}{2},
+ \qquad\hbox{or}\qquad
+ \nu(G_X)>\frac{|X|}{4},
+\]
+where \(\nu\) is matching number. For the second alternative, take a
+maximal matching in \(G_X\). Its endpoints form a vertex cover, so
+\(\tau(G_X)\le2\nu(G_X)\).
+
+Apply this to the disjoint packing \(X_1,\ldots,X_t\), and put
+\[
+ s=\frac{a(N-a)}{2(2N+1)}.
+\]
+If at least \(t/2\) challengers use the matching alternative, their
+pairwise disjoint incumbent-pair matchings demand more than \(ts/8\)
+pair slots. A fixed incumbent pair has at most three possible third
+points that complete it to a three-term progression. Since the
+challengers are disjoint, that pair can be used by at most three of them.
+Consequently
+\[
+ \frac{ts}{8}<3\binom a2.
+\]
+Using \(t>(N-a)/(2a)\) gives the explicit necessary inequality
+\[
+ a(a-1)>\frac{(N-a)^2}{48(2N+1)}.
+\]
+Thus either this square-root-scale inequality holds, or more than half
+of the packed challengers have at least \(s/2\) distinct incumbent
+points forced by progressions containing two challenger points.
+
+This calculation identifies the active bottleneck. Pair completions can
+only reproduce a lower bound of order \(\sqrt N\), far below the known
+construction scale. Further progress must control the singleton branch,
+where many disjoint challengers each create many progressions of the form
+\(x,a,y\) with \(x,y\in X_i\) and \(a\in A\).
+
 ## What remains
 
 The theorem supplies the requested extremizer-specific structure, but the
