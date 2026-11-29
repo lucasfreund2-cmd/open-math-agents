@@ -102,6 +102,25 @@ def check_cantor_barrier(m):
     return q, len(points), len(pairs)
 
 
+def check_amplification():
+    m, length = 2, 5
+    modulus = ((3 ** m + 1) // 2) * (2 * length + 1)
+    base = cantor_set(m)
+    fiber = {0, 1, 3, 4}
+    amplified = {(2 * length + 1) * c + b for c in base for b in fiber}
+    ordinary = []
+    for triple in combinations(sorted(amplified), 3):
+        if any(x + z == 2 * y for x, y, z in
+               ((triple[0], triple[1], triple[2]),
+                (triple[0], triple[2], triple[1]),
+                (triple[1], triple[0], triple[2]))):
+            ordinary.append(triple)
+    assert not ordinary
+    wraps = wrap_triples(amplified, modulus)
+    assert cover_number(wraps) == len(amplified) // 2
+    return modulus, len(amplified), len(wraps)
+
+
 if __name__ == "__main__":
     print("p interval cyclic wraps repair best_linear_half example")
     for p in (5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43):
@@ -124,3 +143,4 @@ if __name__ == "__main__":
     print("\nternary cyclic-repair theorem checks")
     for m in (2, 4, 6, 8):
         print(m, *check_cantor_barrier(m), flush=True)
+    print("amplified", *check_amplification(), flush=True)
