@@ -225,22 +225,18 @@ Thus either this square-root-scale inequality holds, or more than half
 of the packed challengers have at least \(s/2\) distinct incumbent
 points forced by progressions containing two challenger points.
 
-This calculation identifies the active bottleneck. Pair completions can
-only reproduce a lower bound of order \(\sqrt N\), far below the known
-construction scale. Further progress must control the singleton branch,
-where many disjoint challengers each create many progressions of the form
-\(x,a,y\) with \(x,y\in X_i\) and \(a\in A\).
+**Correction.** Every point outside any inclusion-maximal three-free set
+completes a progression with a pair inside it. A pair can complete at
+most three points, so \(N-a\le3\binom a2\). For \(0<a<N\) this implies
+the displayed capacity inequality strictly, regardless of which alternatives
+hold. The argument therefore gives no lower bound on the number of challengers
+in the singleton alternative. The earlier chat summary overstated this implication.
 
 ## What remains
 
-The theorem supplies the requested extremizer-specific structure, but the
-matchings themselves are compatible with large progression-free sets. The
-packing corollary identifies the next quantitative target. One needs an
-upper bound on how many disjoint large challengers can all satisfy the Hall
-expansion inequalities against the same progression-free \(A\). Such a bound
-must use the arithmetic overlap among their mixed progressions. Abstract
-maximum-independent-set theory alone allows the exchange behavior proved
-here.
+The exchange inequalities leave the size of an interval maximizer undetermined.
+The [follow-up note](sparse-deletions.md) gives a uniform stability estimate
+for deletion of positions and a construction testing the singleton alternative.
 
 [Erdős #142 and its statement review](https://lefttosolve.com/p/Erdos142.erdos_142)
 · [Sharp cyclic-repair barrier](https://github.com/lucasfreund2-cmd/open-math-agents/tree/aa1b4734c2f6258f3d6d380aa911c3ca12a60777/research/erdos142-wrap-barrier)
