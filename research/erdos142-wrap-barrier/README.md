@@ -32,6 +32,15 @@ It does not determine \(r_3(N)\).
    progression-free subset of \(C_m\) has at most \(2^{m-1}\) points.
    Both halves of size \(2^{m-1}\), obtained by fixing the leading ternary
    digit, are cyclic progression-free.
+3. Let \(L\ge1\), \(M=2L+1\), and let
+   \(B\subseteq[0,L-1]\) be any ordinary three-term-progression-free set.
+   With \(Q=Mq_m\), the amplified set
+   \[
+     A_{m,B}=\{Mc+b:c\in C_m,\ b\in B\}\subseteq[0,Q-1]
+   \]
+   is ordinary three-term-progression-free and has \(2^m|B|\) points.
+   Its largest cyclic progression-free subset modulo \(Q\) has exactly
+   \(2^{m-1}|B|\) points.
 
 Consequently exactly half the points of \(C_m\) must be deleted. No argument
 that merely deletes points to remove modular wraparound triples can guarantee
@@ -119,6 +128,42 @@ among them cannot wrap and would be an ordinary equation. This half of
 \(C_m\) is cyclic progression-free. The other half is its translate by
 \(3^{m-1}\) and has the same property.
 
+### Amplification without losing density scale
+
+Suppose three elements \(Mc_i+b_i\) of \(A_{m,B}\) form an ordinary
+progression. Then
+\[
+ M(c_1+c_3-2c_2)=-(b_1+b_3-2b_2).
+\]
+The absolute value on the right is at most \(2(L-1)<M\), so both sides
+vanish. The ordinary progression-free properties of \(C_m\) and \(B\)
+then give \(c_1=c_2=c_3\) and \(b_1=b_2=b_3\).
+
+Fix \(b\in B\). Multiplication by \(M\) and translation by \(b\) send
+each of the two cyclic progressions attached to a complement pair in
+\(C_m\) to a cyclic progression modulo
+\(Q=Mq_m\). The complement-pair argument therefore shows that a cyclic
+progression-free subset of \(A_{m,B}\) uses at most \(2^{m-1}\) points
+from each \(b\)-fiber. Its total size is at most
+\(2^{m-1}|B|=|A_{m,B}|/2\). The universal lower guarantee, applied
+modulo the odd number \(Q\), supplies a cyclic progression-free subset
+of that size.
+
+Take \(m=2\), so \(q_m=5\), and take \(B\) from the preceding endpoint
+lower-bound construction at length \(L\). Along
+\(Q=5(2L+1)\), this gives
+\[
+ |A_{2,B}|
+ \gg
+ \frac{Q}{(\log Q)^{1/4}}
+ \exp\!\left(-C_*\sqrt{\log Q}\right),
+ \qquad
+ C_*=2\sqrt{\log\frac{28}{17-6\sqrt2}}.
+\]
+Exactly half its points must still be deleted to remove all cyclic
+three-term progressions. The repair obstruction therefore occurs at the
+same scale, up to a constant factor, as the earlier endpoint lower bound.
+
 ## What exact interval extremizers do at small primes
 
 For an interval extremizer \(A\subseteq[0,p-1]\), let \(\tau_p(A)\) be the
@@ -152,10 +197,10 @@ ranges are over all normalized extremizers.
 At \(p=41\), the unique normalized extremizer is \(C_4\). It attains the
 worst possible repair loss of one half. This is a finite extremal obstruction.
 The theorem supplies an infinite obstruction among large progression-free
-sets, although the sets \(C_m\) have size
-\(q_m^{\log_3 2+o(1)}\) and are much smaller than the best known interval
-constructions. It does not show that asymptotic interval extremizers require
-a constant repair loss.
+sets. The unamplified sets \(C_m\) have size
+\(q_m^{\log_3 2+o(1)}\), while the amplified construction reaches the
+earlier endpoint lower-bound scale. This still does not show that asymptotic
+interval extremizers require a constant repair loss.
 
 ## Reproduction and remaining route
 
